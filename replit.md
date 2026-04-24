@@ -37,3 +37,34 @@ Seeded via `artifacts/api-server/seed.mjs`:
 ## Environment
 
 Required secrets (already configured): `SMSBOWER_API_KEY`, `SESSION_SECRET`, `DATABASE_URL`.
+
+## Pages (all implemented)
+
+Marketing
+- `/` — landing: animated hero, status bar, stats, 6-feature grid, popular services grid (12 services with prices), 3-step "how it works", pricing teaser, FAQ accordion, gradient CTA card.
+- `/contact`, `/terms`, `/privacy` — static.
+
+Auth
+- `/login`, `/register`, `/forgot-password` — split-screen layout.
+
+User dashboard (`/dashboard/*`)
+- `overview` — greeting, 4 stat cards (saldo, total/sukses/aktif), recent orders + recent transactions panel, quick action buttons.
+- `topup` — method selector (QRIS/Bank/Crypto), quick-amount chips, instructions card with copy button, history table.
+- `buy` — popular/all tabs with searchable service grid, country select, max-price input, sticky order summary card with live price preview, balance check, refund disclaimer.
+- `orders`, `orders/:id` — listing + live polling order detail.
+- `profile` — Profil/Keamanan/API Key/Referral tabs with copy buttons.
+
+Admin (`/admin/*`)
+- `overview` — stats cards + chart.
+- `users` — searchable table, dropdown actions (adjust balance dialog, suspend/unsuspend, role toggle).
+- `topups` — PENDING/APPROVED/REJECTED tabs, approve button + reject dialog with reason.
+- `orders` — filters (status, search), revenue/profit summary cards.
+- `pricing` — global margin + RUB→IDR rate cards, override tables for per-service & per-country margins.
+- `profit` — today/7d/30d/all-time profit cards, area chart, top services table.
+- `api-logs` — filterable table by action, detail dialog with request/response payload.
+
+## Notes
+
+- All pages use orval-generated React Query hooks from `@workspace/api-client-react`. Run `cd lib/api-client-react && npx tsc -p .` after schema changes to refresh `.d.ts`.
+- `/api/prices` returns `{ items: [...] }` but openapi schema declares `PriceEntry` (single). buy.tsx casts the response to access `.items`.
+- The admin profit endpoint returns `{ today, last7Days, last30Days, allTime, topServices }` per timeframe; admin/profit.tsx casts the response shape to match.
