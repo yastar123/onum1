@@ -1,0 +1,303 @@
+Buatkan saya website SaaS modern premium bernama **ONum (Online Number)** dengan stack **Next.js 15 (App Router) + TypeScript + TailwindCSS + Shadcn UI + PostgreSQL + Prisma ORM + NextAuth + Dashboard Admin + Payment Topup + API Integration SMSBower**.
+
+Design harus seperti Vercel / Stripe / modern SaaS:
+- clean
+- elegant
+- premium
+- banyak white space
+- rounded card
+- soft shadow
+- responsive mobile + desktop
+- dark/light mode
+- dashboard modern
+- loading skeleton
+- toast notification
+- professional UI/UX
+- terasa seperti startup besar
+
+===================================
+FITUR UTAMA WEBSITE
+===================================
+
+Website ini adalah platform jual beli nomor virtual OTP / SMS Verification.
+
+Nama Website:
+**ONum (Online Number)**
+
+Tagline:
+**Beli Nomor Virtual OTP Cepat, Murah, dan Otomatis**
+
+Deskripsi:
+User dapat melakukan topup saldo, memilih layanan seperti Telegram, WhatsApp, Gmail, TikTok, OpenAI (ChatGPT), dll, lalu membeli nomor virtual secara otomatis menggunakan API dari SMSBower.
+
+===================================
+HALAMAN PUBLIC
+===================================
+
+1. Landing Page
+- Hero section premium
+- CTA button
+- statistik pengguna
+- keunggulan layanan
+- daftar service populer
+- testimonial
+- FAQ
+- pricing info
+- footer lengkap
+
+2. Login Page
+3. Register Page
+4. Forgot Password
+5. Contact Page
+6. Terms & Conditions
+7. Privacy Policy
+
+===================================
+DASHBOARD USER
+===================================
+
+1. Dashboard Overview
+- saldo user
+- total order
+- order berhasil
+- order pending
+- riwayat transaksi terbaru
+
+2. Topup Saldo
+- nominal topup
+- upload bukti transfer
+- QRIS payment section
+- status topup
+- riwayat topup
+
+3. Beli Nomor
+Form:
+- pilih service
+- pilih negara
+- max price
+- min price
+- provider
+- tombol beli nomor
+
+Hasil:
+- activation ID
+- nomor telepon
+- harga nomor
+- operator
+- waktu aktivasi
+
+4. Menunggu SMS OTP
+- polling otomatis getStatus
+- tampilkan:
+  STATUS_WAIT_CODE
+  STATUS_WAIT_RETRY
+  STATUS_OK
+  STATUS_CANCEL
+
+Jika OTP masuk:
+- tampilkan kode OTP besar
+- tombol copy OTP
+
+5. Riwayat Order
+- nomor
+- service
+- harga
+- status
+- OTP
+- created_at
+
+6. Profile User
+- edit profile
+- change password
+- API documentation user
+- referral system
+
+===================================
+DASHBOARD ADMIN
+===================================
+
+1. Admin Dashboard
+- total user
+- total topup
+- total transaksi
+- total profit
+- grafik transaksi
+
+2. Manajemen User
+- lihat user
+- edit user
+- suspend user
+- tambah saldo manual
+
+3. Manajemen Topup
+- approve topup
+- reject topup
+- bukti transfer preview
+
+4. Manajemen Harga
+- set margin harga global
+- set margin per service
+- set margin per negara
+
+Contoh:
+harga asli Telegram = Rp2.000
+margin admin = 100%
+harga jual = Rp4.000
+
+5. Log API
+- request log
+- response log
+- failed request
+
+6. Profit Monitoring
+- modal provider
+- harga jual
+- laba bersih
+
+===================================
+DATABASE TABLES
+===================================
+
+Buat struktur PostgreSQL lengkap:
+
+users
+wallets
+transactions
+topups
+orders
+services
+countries
+pricing_rules
+admin_logs
+api_logs
+referrals
+notifications
+
+Gunakan Prisma schema lengkap.
+
+===================================
+API INTEGRATION
+===================================
+
+Provider API:
+SMSBower
+
+Base URL:
+https://smsbower.page/stubs/handler_api.php
+
+API KEY:
+c6y1B7NEpnVwFjLp3sombxThAPylBjHL
+
+Implement endpoint berikut:
+
+1. Get Balance
+?action=getBalance
+
+2. Get Number
+?action=getNumber
+
+3. Get Number V2
+?action=getNumberV2
+
+4. Get SMS Status
+?action=getStatus
+
+5. Change Status
+?action=setStatus
+
+6. Get Prices
+?action=getPrices
+
+7. Get Prices V2
+?action=getPricesV2
+
+8. Get Prices V3
+?action=getPricesV3
+
+9. Get Services List
+?action=getServicesList
+
+10. Get Countries
+?action=getCountries
+
+11. Static Wallet
+https://smsbower.page/api/payment/getActualWalletAddress
+
+Gunakan server actions + secure backend fetch.
+
+===================================
+PAYMENT SYSTEM
+===================================
+
+Topup menggunakan:
+
+1. QRIS Manual
+2. Transfer Bank Manual
+3. Crypto Wallet Static
+
+Flow:
+- user topup
+- admin approve
+- saldo masuk ke wallet user
+
+Wallet system:
+saldo tersimpan di database internal
+
+Saat user membeli nomor:
+- saldo user dipotong
+- sistem membeli nomor dari SMSBower
+- admin mengambil profit dari margin harga
+
+===================================
+KEAMANAN
+===================================
+
+- protected routes
+- middleware auth
+- admin role protection
+- rate limiter
+- validation dengan Zod
+- secure API handling
+- encrypted sensitive data
+- audit logs
+
+===================================
+TAMPILAN YANG DIINGINKAN
+===================================
+
+Style:
+- seperti Vercel
+- seperti Stripe
+- seperti modern SaaS startup
+- premium dashboard
+- elegant
+- professional
+- high conversion landing page
+
+Gunakan:
+- cards modern
+- glassmorphism ringan
+- smooth animation
+- Framer Motion
+- charts modern
+- data table premium
+- search & filter
+
+===================================
+OUTPUT YANG SAYA MAU
+===================================
+
+Saya ingin:
+- full production-ready structure
+- clean code
+- scalable architecture
+- reusable components
+- best practice Next.js
+- folder structure rapi
+- semua page lengkap
+- semua dashboard siap pakai
+
+Buatkan project sekelas startup besar, bukan project biasa.
+
+Nama project:
+**ONum (Online Number)**
