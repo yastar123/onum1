@@ -1,0 +1,1 @@
+export default function AdminProfit() { return <div>Admin Profit</div>; }

@@ -1,0 +1,1 @@
+export default function AdminPricing() { return <div>Admin Pricing</div>; }

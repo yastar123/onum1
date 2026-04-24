@@ -1,0 +1,1 @@
+export default function DashboardBuy() { return <div>Dashboard Buy</div>; }

@@ -1,0 +1,1 @@
+export default function AdminApiLogs() { return <div>Admin Api Logs</div>; }
